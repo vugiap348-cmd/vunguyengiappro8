@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Kiểm Tra Lịch Sử - Đề Số 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{--red:#c0392b;--red-dark:#922b21;--red-light:#fadbd8;--gold:#d4a017;--gold-light:#fef9e7;--navy:#1a2744;--navy-mid:#2c3e6b;--gray-50:#f8f9fa;--gray-100:#f0f2f5;--gray-200:#e4e7ec;--gray-400:#9ca3af;--gray-600:#4b5563;--gray-800:#1f2937;--green:#16a34a;--green-light:#dcfce7;--orange:#ea580c;--shadow-lg:0 8px 40px rgba(26,39,68,0.16);}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Be Vietnam Pro',sans-serif;background:linear-gradient(135deg,#1a2744 0%,#2c3e6b 50%,#1a2744 100%);min-height:100vh;color:var(--gray-800);}
+  .site-header{background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.1);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:64px;position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);}
+  .header-title{font-family:'Playfair Display',serif;color:#fff;font-size:1.2rem;letter-spacing:0.5px;}
+  .header-title span{color:var(--gold);}
+  .timer-wrap{display:flex;align-items:center;gap:0.6rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:40px;padding:0.4rem 1.2rem;}
+  #timer-display{font-size:1.3rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:2px;}
+  #timer-display.warning{color:var(--gold);animation:pulse 1s infinite;}
+  #timer-display.danger{color:#ff6b6b;animation:pulse 0.5s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.5;}}
+  .header-meta{font-size:0.82rem;color:rgba(255,255,255,0.6);}
+  .main-container{max-width:900px;margin:0 auto;padding:2rem 1rem 4rem;}
+  .progress-bar-outer{background:rgba(255,255,255,0.1);border-radius:8px;height:8px;margin-bottom:1.5rem;overflow:hidden;}
+  .progress-bar-inner{background:linear-gradient(90deg,var(--gold),#f59e0b);height:100%;border-radius:8px;transition:width 0.4s ease;}
+  .progress-label{text-align:center;color:rgba(255,255,255,0.7);font-size:0.82rem;margin-bottom:1rem;}
+  .section-title{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;border-radius:12px 12px 0 0;padding:1rem 1.5rem;font-size:1rem;font-weight:700;display:flex;align-items:center;gap:0.6rem;}
+  .section-title .badge{background:rgba(255,255,255,0.2);border-radius:20px;padding:0.15rem 0.6rem;font-size:0.78rem;font-weight:500;}
+  .card{background:#fff;border-radius:0 0 16px 16px;box-shadow:var(--shadow-lg);margin-bottom:2rem;overflow:hidden;}
+  .question-block{padding:1.2rem 1.5rem;border-bottom:1px solid var(--gray-100);transition:background 0.2s;}
+  .question-block:last-child{border-bottom:none;}
+  .question-block.answered{background:#f8fffe;}
+  .q-header{display:flex;align-items:flex-start;gap:0.8rem;margin-bottom:0.8rem;}
+  .q-num{background:var(--navy);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;flex-shrink:0;margin-top:0.05rem;}
+  .q-text{font-size:0.95rem;font-weight:500;line-height:1.6;color:var(--gray-800);}
+  .q-poem{background:var(--gray-50);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:0.9rem 1.2rem;margin:0.5rem 0 0.9rem;font-size:0.9rem;line-height:2;color:var(--gray-700,#374151);font-style:italic;white-space:pre-line;}
+  .q-poem .source{display:block;margin-top:0.4rem;font-size:0.78rem;color:var(--gray-400);font-style:normal;}
+  .q-blockquote{background:var(--gray-50);border-left:4px solid var(--red);border-radius:0 8px 8px 0;padding:1rem 1.2rem;margin:0.7rem 0 0.9rem;font-size:0.875rem;line-height:1.75;color:var(--gray-600);font-style:italic;white-space:pre-line;}
+  .q-blockquote .source{display:block;margin-top:0.5rem;font-size:0.8rem;color:var(--gray-400);font-style:normal;}
+  .info-table{width:100%;border-collapse:collapse;font-size:0.87rem;margin:0.7rem 0 0.9rem;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px var(--gray-200);}
+  .info-table th{background:var(--navy);color:#fff;padding:0.65rem 1rem;text-align:left;font-weight:600;}
+  .info-table td{padding:0.6rem 1rem;border-bottom:1px solid var(--gray-100);line-height:1.5;vertical-align:top;}
+  .info-table tr:last-child td{border-bottom:none;}
+  .info-table tr:nth-child(even) td{background:var(--gray-50);}
+  .options-grid{display:grid;gap:0.5rem;padding:0 0 0 2.5rem;}
+  .option-label{display:flex;align-items:flex-start;gap:0.6rem;padding:0.55rem 0.9rem;border:1.5px solid var(--gray-200);border-radius:8px;cursor:pointer;transition:all 0.18s;font-size:0.9rem;line-height:1.45;background:#fff;}
+  .option-label:hover{border-color:var(--navy);background:var(--gray-50);}
+  .option-label input{display:none;}
+  .option-label.selected{border-color:var(--navy-mid);background:#eef2ff;}
+  .opt-key{font-weight:700;color:var(--navy);min-width:18px;font-size:0.88rem;}
+  .tf-grid{display:flex;gap:0.6rem;padding:0 0 0 2.5rem;margin-top:0.4rem;}
+  .tf-label{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 1.1rem;border:1.5px solid var(--gray-200);border-radius:6px;cursor:pointer;font-size:0.88rem;font-weight:600;transition:all 0.18s;background:#fff;}
+  .tf-label:hover{border-color:var(--navy);}
+  .tf-label input{display:none;}
+  .tf-label.selected-true{border-color:var(--green);background:var(--green-light);color:var(--green);}
+  .tf-label.selected-false{border-color:var(--red);background:var(--red-light);color:var(--red-dark);}
+  .sub-q{font-size:0.88rem;color:var(--gray-600);margin-bottom:0.35rem;font-weight:500;padding:0 0 0 2.5rem;}
+  .sub-q-block{margin-bottom:0.8rem;}
+  .actions-bar{position:sticky;bottom:0;background:rgba(26,39,68,0.97);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,0.1);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;z-index:90;}
+  .action-info{color:rgba(255,255,255,0.7);font-size:0.85rem;}
+  .btn-group{display:flex;gap:0.8rem;}
+  .btn{font-family:'Be Vietnam Pro',sans-serif;font-size:0.9rem;font-weight:700;border:none;border-radius:8px;padding:0.65rem 1.5rem;cursor:pointer;transition:all 0.18s;}
+  .btn-secondary{background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);}
+  .btn-secondary:hover{background:rgba(255,255,255,0.18);}
+  .btn-primary{background:linear-gradient(135deg,var(--red) 0%,var(--red-dark) 100%);color:#fff;box-shadow:0 2px 12px rgba(192,57,43,0.4);}
+  .btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(192,57,43,0.5);}
+  .btn-gold{background:linear-gradient(135deg,var(--gold) 0%,#b8860b 100%);color:#fff;box-shadow:0 2px 12px rgba(212,160,23,0.4);}
+  .btn-gold:hover{transform:translateY(-1px);}
+  #result-screen{display:none;}
+  .result-card{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;margin-bottom:2rem;}
+  .result-header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-mid) 100%);padding:2.5rem 2rem;text-align:center;color:#fff;}
+  .result-header h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:0.5rem;}
+  .score-big{font-size:4rem;font-weight:800;color:var(--gold);line-height:1;margin:1rem 0 0.5rem;}
+  .score-detail{color:rgba(255,255,255,0.75);font-size:0.9rem;}
+  .score-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  .score-box{padding:1.2rem 1.5rem;border-right:1px solid var(--gray-100);border-bottom:1px solid var(--gray-100);text-align:center;}
+  .score-box:nth-child(2){border-right:none;}
+  .score-box:nth-child(3),.score-box:nth-child(4){border-bottom:none;}
+  .score-box .label{font-size:0.82rem;color:var(--gray-400);margin-bottom:0.3rem;}
+  .score-box .val{font-size:1.5rem;font-weight:800;color:var(--navy);}
+  .review-section{padding:1.5rem;}
+  .review-title{font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--gray-100);}
+  .review-item{padding:1rem 1.2rem;border-radius:10px;margin-bottom:0.8rem;background:var(--gray-50);border:1.5px solid var(--gray-200);}
+  .review-item.correct{background:#f0fdf4;border-color:#86efac;}
+  .review-item.wrong{background:#fff5f5;border-color:#fca5a5;}
+  .review-q-text{font-size:0.9rem;font-weight:600;margin-bottom:0.5rem;color:var(--gray-800);}
+  .review-answer{font-size:0.85rem;margin-bottom:0.2rem;}
+  .answer-your{color:var(--orange);}
+  .answer-correct{color:var(--green);}
+  .review-status{display:inline-flex;align-items:center;gap:0.3rem;font-size:0.8rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:20px;margin-bottom:0.5rem;}
+  .status-correct{background:var(--green-light);color:var(--green);}
+  .status-wrong{background:#fee2e2;color:var(--red);}
+  .status-partial{background:var(--gold-light);color:#856404;}
+  .review-blockquote{font-size:0.8rem;line-height:1.6;color:var(--gray-600);background:var(--gray-50);border-left:3px solid var(--red);padding:0.5rem 0.8rem;border-radius:0 6px 6px 0;margin:0.4rem 0;font-style:italic;white-space:pre-line;}
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:200;align-items:center;justify-content:center;}
+  .modal-overlay.show{display:flex;}
+  .modal-box{background:#fff;border-radius:16px;padding:2rem;max-width:400px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.3);animation:pop 0.25s ease;}
+  @keyframes pop{from{transform:scale(0.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+  .modal-icon{font-size:2.5rem;margin-bottom:0.8rem;}
+  .modal-title{font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:0.5rem;}
+  .modal-text{font-size:0.9rem;color:var(--gray-600);margin-bottom:1.5rem;line-height:1.5;}
+  .modal-buttons{display:flex;gap:0.8rem;justify-content:center;}
+  .btn-modal-cancel{background:var(--gray-100);color:var(--gray-800);}
+  .btn-modal-cancel:hover{background:var(--gray-200);}
+  .btn-modal-ok{background:var(--red);color:#fff;}
+  .btn-modal-ok:hover{background:var(--red-dark);}
+  .fade-in{animation:fadeIn 0.5s ease both;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @media(max-width:600px){.main-container{padding:1rem 0.5rem 5rem;}.question-block{padding:1rem;}.options-grid,.tf-grid,.sub-q{padding-left:1.2rem;}.site-header{padding:0 1rem;}.actions-bar{padding:0.8rem 1rem;}.score-breakdown{grid-template-columns:1fr;}.score-box{border-right:none;}}
+</style>
+</head>
+<body>
+
+<div class="modal-overlay" id="submit-modal">
+  <div class="modal-box">
+    <div class="modal-icon">📋</div>
+    <div class="modal-title">Nộp bài kiểm tra?</div>
+    <div class="modal-text" id="modal-unanswered-text">Bạn có chắc chắn muốn nộp bài?</div>
+    <div class="modal-buttons">
+      <button class="btn btn-modal-cancel" onclick="closeModal()">Làm tiếp</button>
+      <button class="btn btn-modal-ok" onclick="submitExam()">Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-title"><span>ĐỀ SỐ 7</span> — Kiểm Tra Lịch Sử</div>
+  <div class="timer-wrap">
+    <span style="font-size:1.1rem">⏱</span>
+    <span id="timer-display">45:00</span>
+  </div>
+  <div class="header-meta">45 phút</div>
+</header>
+
+<div id="exam-screen">
+  <div class="main-container">
+    <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
+    <div class="progress-label" id="progress-label">Đã trả lời: 0 / 40 câu/ý</div>
+
+    <div class="section-title">📚 PHẦN I — Trắc nghiệm một đáp án <span class="badge">24 câu × 0.25đ</span></div>
+    <div class="card"><div class="card-body" id="part1-container"></div></div>
+
+    <div class="section-title">📖 PHẦN II — Đúng / Sai <span class="badge">4 câu × 4 ý</span></div>
+    <div class="card"><div class="card-body" id="part2-container"></div></div>
+  </div>
+  <div class="actions-bar">
+    <div class="action-info" id="action-info">Chưa trả lời câu nào</div>
+    <div class="btn-group">
+      <button class="btn btn-secondary" onclick="resetExam()">🔁 Làm lại</button>
+      <button class="btn btn-primary" onclick="openSubmitModal()">📤 Nộp bài</button>
+    </div>
+  </div>
+</div>
+
+<div id="result-screen">
+  <div class="main-container fade-in">
+    <div class="result-card">
+      <div class="result-header">
+        <h2>🎉 Kết Quả Kiểm Tra</h2>
+        <div>Đề Số 7 — Lịch Sử</div>
+        <div class="score-big" id="result-total">0.00</div>
+        <div class="score-detail">/ 10.00 điểm</div>
+      </div>
+      <div class="score-breakdown">
+        <div class="score-box"><div class="label">Phần I (24 câu)</div><div class="val" id="res-p1">0.00</div></div>
+        <div class="score-box"><div class="label">Phần II (4 câu)</div><div class="val" id="res-p2">0.00</div></div>
+        <div class="score-box"><div class="label">Số câu đúng P.I</div><div class="val" id="res-p1-correct">0/24</div></div>
+        <div class="score-box"><div class="label">Thời gian làm</div><div class="val" id="res-time">--:--</div></div>
+      </div>
+    </div>
+    <div class="result-card"><div class="review-section" id="review-container"></div></div>
+    <div style="text-align:center;padding-bottom:2rem;">
+      <button class="btn btn-gold" onclick="resetExam()" style="padding:0.8rem 2.5rem;font-size:1rem;">🔁 Làm lại với câu hỏi tráo đổi</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA — ĐỀ SỐ 7
+// ============================================================
+const PART1_ORIGINAL = [
+  {id:'p1_1',text:'Trong giai đoạn từ 1945 đến 1991, quốc gia nào sau đây được xem là thành trì của cách mạng thế giới?',options:{A:'Liên Xô.',B:'Triều Tiên.',C:'Việt Nam.',D:'Đông Đức.'},answer:'A'},
+  {id:'p1_2',text:'Nội dung nào sau đây phản ánh đúng nguyên nhân dẫn tới hiện nay vị thế, vai trò của Trung Quốc ngày càng được nâng cao trên thế giới?',options:{A:'Trung Quốc đã trở thành cường quốc về quân sự.',B:'Những thành tựu của công cuộc cải cách mở cửa.',C:'Trung Quốc là quốc gia dân số đông nhất thế giới.',D:'Trở thành Ủy viên Hội đồng Bảo an Liên Hợp quốc.'},answer:'B'},
+  {
+    id:'p1_3',
+    text:'Những lời hịch dưới đây xuất hiện trong cuộc kháng chiến nào?\n"Đánh cho để dài tóc.\nĐánh cho để đen răng.\nĐánh cho nó chích luân bất phản.\nĐánh cho nó phiến giáp bất hoàn.\nĐánh cho sử tri Nam quốc anh hùng chi hữu chủ"\n(Dẫn theo Hồ sơ Danh nhân Việt Nam)',
+    options:{A:'Kháng chiến chống Mỹ.',B:'Kháng chiến chống Pháp.',C:'Kháng chiến chống Thanh.',D:'Kháng chiến chống Tống.'},
+    answer:'C',
+    poem:'"Đánh cho để dài tóc.\nĐánh cho để đen răng.\nĐánh cho nó chích luân bất phản.\nĐánh cho nó phiến giáp bất hoàn.\nĐánh cho sử tri Nam quốc anh hùng chi hữu chủ"',
+    poemSource:'(Dẫn theo Hồ sơ Danh nhân Việt Nam)',
+    textBefore:'Những lời hịch trên đã xuất hiện trong cuộc kháng chiến nào sau đây?'
+  },
+  {id:'p1_4',text:'Nội dung nào sau đây không phải là bài học kinh nghiệm được rút ra từ các cuộc khởi nghĩa và kháng chiến chống ngoại xâm trong lịch sử dân tộc Việt Nam?',options:{A:'Sức mạnh nội lực luôn là yếu tố quyết định thắng lợi.',B:'Phát huy sức mạnh của khối đại đoàn kết toàn dân tộc.',C:'Luôn lấy đấu tranh quân sự để giải quyết mọi xung đột.',D:'Có cách đánh sáng tạo, phù hợp với đối tượng kẻ thù.'},answer:'C'},
+  {id:'p1_5',text:'Nguyên nhân nào sau đây dẫn tới việc Liên Xô có thể khôi phục những quyền lợi đã mất của nước Nga trong cuộc chiến tranh Nga – Nhật (1904)?',options:{A:'Mỹ đồng ý để duy trì quan hệ đồng minh với Liên Xô.',B:'Chấp nhận tham chiến chống lại phát xít Nhật ở châu Á.',C:'Ủng hộ và giúp đỡ phong trào cách mạng ở Trung Quốc.',D:'Tham gia phân chia phạm vi ảnh hưởng với Mỹ ở châu Á.'},answer:'B'},
+  {id:'p1_6',text:'Hội nghị Giơ-ne-vơ (1954) được triệu tập để giải quyết vấn đề nào sau đây?',options:{A:'Xung đột hai nước Đức.',B:'Chiến tranh Đông Dương.',C:'Vấn đề Cam-pu-chia.',D:'Chiến tranh Trung Đông.'},answer:'B'},
+  {id:'p1_7',text:'Nguyên thủ những quốc gia nào sau đây đã tham dự hội nghị Ianta (2/1945)?',options:{A:'Liên Xô, Mỹ, Pháp.',B:'Liên Xô, Mỹ, Anh.',C:'Trung Quốc, Mỹ, Anh.',D:'Liên Xô, Anh, Pháp.'},answer:'B'},
+  {id:'p1_8',text:'Nội dung nào sau đây phản ánh đúng nguyên nhân thúc đẩy Việt Nam gia nhập tổ chức ASEAN?',options:{A:'Quan hệ ASEAN và Việt Nam chuyển sang đối thoại, hợp tác.',B:'Đây nội dung trong chính sách đối ngoại được Liên Xô đồng ý.',C:'Tất cả các nước Đông Nam Á đã gia nhập vào tổ chức ASEAN.',D:'Tổ chức ASEAN phù hợp với yêu cầu phát triển của Việt Nam.'},answer:'D'},
+  {id:'p1_9',text:'Kế hoạch xây dựng Cộng đồng ASEAN được thông qua tại',options:{A:'hội nghị cấp cao ASEAN lần thứ 37 (2020).',B:'hội nghị cấp cao ASEAN lần thứ 14 (2009).',C:'hội nghị cấp cao ASEAN lần thứ 10 (2004).',D:'hội nghị cấp cao ASEAN lần thứ 11 (2005).'},answer:'B'},
+  {id:'p1_10',text:'Nội dung nào sau đây thể hiện đúng tác động của Cộng đồng kinh tế ASEAN (AEC) đối với các nước Đông Nam Á?',options:{A:'Miễn thuế đối với các nước thành viên.',B:'Nâng cao vị thế các nước Đông Nam Á.',C:'Thúc đẩy sự hợp tác chặt chẽ, toàn diện.',D:'Hợp tác kinh tế gia tăng nhanh chóng.'},answer:'D'},
+  {id:'p1_11',text:'Nguyên nhân nào sau đây là nhân tố chủ quan quyết định dẫn tới thắng lợi của Tổng khởi nghĩa tháng Tám (1945)?',options:{A:'Sự chuẩn bị lâu dài và chu đáo.',B:'Tinh thần đoàn kết quốc tế vô sản.',C:'Nhật đầu hàng quân Đồng minh.',D:'Thắng lợi của Hồng quân Liên Xô.'},answer:'A'},
+  {id:'p1_12',text:'Một trong những âm mưu của Mỹ khi tiến hành chiến tranh phá miền Bắc lần thứ hai từ 1972-1973 là',options:{A:'buộc Việt Nam phải đầu hàng không điều kiện.',B:'khống chế và hủy diệt đường Hồ Chí Minh trên bộ.',C:'cứu nguy cho quân đội Sài Gòn đang sắp bị tiêu diệt.',D:'buộc Việt Nam đàm phán và thương lượng với Mỹ.'},answer:'C'},
+  {id:'p1_13',text:'Trong giai đoạn đầu của kế hoạch Nava (1953), Pháp tiến hành phòng ngự ở',options:{A:'Bắc Bộ.',B:'Nam Bộ.',C:'Đà Nẵng.',D:'Tây Nguyên.'},answer:'A'},
+  {id:'p1_14',text:'Trong Thu-Đông 1953, phát hiện bộ đội Việt Nam tiến lên Tây Bắc, Nava đã điều quân chiếm giữ khu vực nào sau đây?',options:{A:'Bắc Tây Nguyên.',B:'Đông Nam Bộ.',C:'Điện Biên Phủ.',D:'Tây Trường Sơn.'},answer:'C'},
+  {id:'p1_15',text:'Năm 1920, Nguyễn Ái Quốc đọc Luận cương về các vấn đề dân tộc và thuộc địa của Lê-nin được đăng trên tờ báo nào sau đây?',options:{A:'Chuông Rè.',B:'Nhân Đạo.',C:'Nhành Lúa.',D:'Tiếng Dân.'},answer:'B'},
+  {id:'p1_16',text:'Đại hội đại biểu toàn quốc lần thứ VI của Đảng Cộng sản Việt Nam đã xác định trọng tâm của chiến lược hội nhập quốc tế là hội nhập về',options:{A:'kinh tế.',B:'chính trị.',C:'văn hóa.',D:'tư tưởng.'},answer:'A'},
+  {id:'p1_17',text:'Yếu tố quyết định dẫn đến việc Việt Nam phải tiến hành công cuộc đổi mới đất nước từ năm 1986 là',options:{A:'các nước công nghiệp mới đạt được nhiều thành tựu sau cải cách.',B:'xu thế quốc tế hóa đang diễn ra ngày càng mạnh mẽ trên thế giới.',C:'cuộc khủng hoảng kinh tế - xã hội ở Việt Nam diễn ra trầm trọng.',D:'các nước xã hội chủ nghĩa lâm vào tình trạng khủng hoảng, tan rã.'},answer:'C'},
+  {id:'p1_18',text:'Nội dung nào sau đây là điểm khác biệt cơ bản của nền kinh tế Việt Nam trước và sau khi thực hiện công cuộc đổi mới (1986)?',options:{A:'Hàng hóa dồi dào, thuận lợi trong lưu thông, buôn bán.',B:'Xây dựng thành công cơ chế quản lý nền kinh tế thị trường.',C:'Kinh tế nhà nước chiếm ưu thế trong nền kinh tế quốc dân.',D:'Hình thành kinh tế hàng hóa định hướng xã hội chủ nghĩa.'},answer:'A'},
+  {id:'p1_19',text:'Sự kiện nào đây có ý nghĩa là bước ngoặt mới đối với cuộc kháng chiến chống Mỹ cứu nước 1954-1975 của nhân dân Việt Nam?',options:{A:'Hội nghị cấp cao ba nước Đông Dương.',B:'Cuộc tiến công chiến lược năm 1972.',C:'Hiệp định Paris được ký kết (1973).',D:'Chiến thắng Lam Sơn 719 (1971).'},answer:'C'},
+  {id:'p1_20',text:'Cơ sở thành lập liên minh chiến đấu Việt-Miên-Lào (1951) là',options:{A:'hợp tác.',B:'chiến đấu.',C:'tự nguyện.',D:'nhanh chóng.'},answer:'C'},
+  {id:'p1_21',text:'Quan hệ quốc tế sau khi Chiến tranh lạnh chấm dứt có nét gì mới so với quan hệ quốc tế trong thời kỳ Chiến tranh lạnh?',options:{A:'Sự mất cân bằng trong cán cân quyền lực giữa các xu thế chính trị.',B:'Trật tự quốc tế đã được hình thành với trạng thái "nhất siêu, hai cực".',C:'Quan hệ quốc tế căng thẳng hơn do sự xuất hiện nhiều mâu thuẫn mới.',D:'Lợi ích dân tộc thường bị đặt xuống dưới, hi sinh vì lợi ích của mỗi phe.'},answer:'A'},
+  {id:'p1_22',text:'Từ thực tiễn cuộc Tổng khởi nghĩa tháng Tám 1945 và hai cuộc kháng chiến chống thực dân Pháp và đế quốc Mĩ xâm lược (1945 - 1975) đã chứng minh chủ trương nào sau đây của Đảng Cộng sản Việt Nam là đúng?',options:{A:'Kết hợp chặt chẽ mặt trận chính và chiến tranh du kích vùng sau lưng địch.',B:'Kết hợp ba mặt trận quân sự, chính trị và ngoại giao để tiến công kẻ thù.',C:'Xây dựng quân đội chính quy tinh nhuệ, tiến hành chiến tranh chính quy.',D:'Giành thắng lợi từng bước, xây dựng lực lượng giành thắng lợi hoàn toàn.'},answer:'D'},
+  {id:'p1_23',text:'Một trong những nguyên nhân chính thúc đẩy phong trào yêu nước, phong trào công nhân Việt Nam phát triển trong những năm từ 1925 trở về sau là',options:{A:'hoạt động của Hội Việt Nam cách mạng thanh niên.',B:'thực dân Pháp đàn áp dã man phong trào yêu nước.',C:'cuộc khai thác thuộc địa lần hai của thực dân Pháp.',D:'khủng hoảng kinh tế thế giới sau Chiến tranh lạnh.'},answer:'A'},
+  {id:'p1_24',text:'Nội dung nào sau đây phản ánh điểm sáng tạo của Nguyễn Ái Quốc tại Hội nghị lần thứ 8 Ban Chấp hành Trung ương Đảng Cộng sản Đông Dương (5-1941)?',options:{A:'Chủ trương thành lập ở mỗi nước Đông Dương một mặt trận riêng.',B:'Thành lập Đảng Cộng sản Đông Dương và ra hoạt động công khai.',C:'Xuất bản tờ báo "Cờ giải phóng" để tuyên truyền lý luận cách mạng.',D:'Tổ chức, lãnh đạo cuộc khởi nghĩa Nam Kỳ chống thực dân Pháp.'},answer:'A'},
+];
+
+const PART2_ORIGINAL = [
+  {
+    id:'p2_1',type:'table',
+    tableHtml:`<table class="info-table"><thead><tr><th>Thời gian</th><th>Nội dung</th></tr></thead><tbody>
+      <tr><td><strong>Từ 1945 đến 1954</strong></td><td>Cuộc chiến tranh xâm lược Đông Dương của thực dân Pháp.</td></tr>
+      <tr><td><strong>Từ 1954 đến 1975</strong></td><td>Cuộc chiến tranh xâm lược Việt Nam của đế quốc Mĩ</td></tr>
+      <tr><td><strong>Từ 1950 đến 1953</strong></td><td>Cuộc chiến tranh Triều Tiên.</td></tr>
+      <tr><td><strong>Năm 1961</strong></td><td>Cuộc khủng hoảng Beclin.</td></tr>
+      <tr><td><strong>Năm 1962</strong></td><td>Cuộc khủng hoảng tên lửa ở Cuba.</td></tr>
+    </tbody></table>`,
+    subQuestions:[
+      {key:'a',text:'a) Bảng tư liệu đề cập đến những cuộc chiến tranh cục bộ, xung đột trong khuôn khổ Chiến tranh lạnh.',answer:true},
+      {key:'b',text:'b) Chiến tranh xâm lược Việt Nam của Mỹ là cuộc "chiến tranh ủy nhiệm" rõ rệt nhất giữa hai phe.',answer:false},
+      {key:'c',text:'c) Chiến tranh lạnh đã làm bùng nổ các cuộc chiến tranh cục bộ phản ánh những mâu thuẫn của thời đại.',answer:true},
+      {key:'d',text:'d) Chiến tranh cục bộ trong Chiến tranh lạnh đã chứng kiến xung đột quân sự trực tiếp giữa Liên Xô và Mỹ.',answer:false},
+    ]
+  },
+  {
+    id:'p2_2',type:'quote',
+    quote:`Đồng bào cả nước đã hăng hái hưởng ứng lời kêu gọi của Đảng và Chủ tịch Hồ Chí Minh ủng hộ và chi viện cho đồng bào Nam Bộ kháng chiến. Khắp nơi tổ chức mít tinh, biểu tình với tinh thần vì Nam Bộ, nước Việt Nam là một. Các đơn vị Nam tiến được thành lập bao gồm những người tình nguyện có kinh nghiệm chiến đấu và được trang bị vũ khí tốt nhất. Tuỳ theo khả năng nhân tài vật lực của từng địa phương mà tổ chức các đơn vị Nam tiến. Chỉ trong một thời gian ngắn, mỗi tỉnh ở Bắc Bộ và Bắc Trung Bộ đều tổ chức được một hoặc hai chi đội Nam tiến (số lượng quân tương đương từ một tiểu đoàn đến một trung đoàn).`,
+    source:`(Đinh Thị Thu Cúc: Lịch sử Việt Nam, tập 10, (2017) \nNXB Khoa học xã hội, trang 50, 51)`,
+    subQuestions:[
+      {key:'a',text:'a) Tư liệu đề cập đến chủ trương và hành động của quân dân Việt Nam đối với âm mưu quay lại xâm lược của thực dân Pháp.',answer:true},
+      {key:'b',text:'b) Tư liệu phản ánh chủ trương "bắc đàm, nam đánh" trong giai đoạn đầu sau cách mạng tháng Tám năm 1945.',answer:true},
+      {key:'c',text:'c) Việc tổ chức các đơn vị Nam Tiến nhằm hỗ trợ nhân dân Nam Bộ tiến hành khởi nghĩa giành chính quyền.',answer:false},
+      {key:'d',text:'d) Sự chi viện của nhân dân cả nước đã góp phần quyết định đánh bại âm mưu xâm lược Nam Bộ của thực dân Pháp.',answer:false},
+    ]
+  },
+  {
+    id:'p2_3',type:'quote',
+    quote:`Ngày 13/8/1942, Hồ Chí Minh sang Trung Quốc để liên hệ với các lực lượng Đồng minh. Cuối năm 1944, Hồ Chí Minh đi Côn Minh (Trung Quốc) gặp tướng Sê- nôn - Tư lệnh không quân Mỹ đặt cơ sở phối hợp giữa Việt Minh với các lực lượng Đồng minh để kháng Nhật.`,
+    source:`(Nguyễn Đình Bin (Chủ biên), Ngoại giao Việt Nam 1945 - 2000, \nNxb. Chính trị quốc gia, Hà Nội, 2002)`,
+    subQuestions:[
+      {key:'a',text:'a) Tư liệu đề cập đến những hoạt động ngoại giao của Hồ Chí minh trước cách mạng tháng Tám năm 1945.',answer:true},
+      {key:'b',text:'b) Những hoạt động ngoại giao của Hồ Chí Minh trước 1945 đã tạo điều kiện để Mỹ công nhận Việt Nam.',answer:false},
+      {key:'c',text:'c) Những hoạt động ngoại giao của Hồ Chí Minh đã khẳng định và nêu cao tính chính nghĩa của cuộc kháng chiến.',answer:false},
+      {key:'d',text:'d) Những hoạt động ngoại giao trước 1945 đã góp phần thúc đẩy thời cơ cho cách mạng tháng Tám năm 1945.',answer:true},
+    ]
+  },
+  {
+    id:'p2_4',type:'quote',
+    quote:`"Trong tình hình trong nước và bối cảnh quốc tế có nhiều biến động, tiềm ẩn nhiều cơ hội và thách thức lớn đan xen nhau, Báo cáo chính trị tại Đại hội đại biểu toàn quốc lần thứ IX của Đảng đã nêu rõ chủ trương và phương châm của ta là: "Chủ động hội nhập kinh tế quốc tế và khu vực theo tinh thần phát huy tối đa nội lực, nâng cao hiệu quả hợp tác quốc tế, bảo đảm độc lập tự chủ và định hướng xã hội chủ nghĩa, bảo vệ lợi ích dân tộc, giữ vững an ninh quốc gia, giữ gìn bản sắc văn hóa dân tộc, bảo vệ môi trường"."`,
+    source:`(Bộ Ngoại giao: Việt Nam hội nhập kinh tế trong xu thế toàn cầu hóa vấn đề và giải pháp, NXB Chính trị quốc gia, 2002, trang 335)`,
+    subQuestions:[
+      {key:'a',text:'a) Tư liệu đề cập đến chủ trương hội nhập quốc tế của Việt Nam giai đoạn đổi mới.',answer:true},
+      {key:'b',text:'b) Trong hội nhập quốc tế, Việt Nam chủ trương lấy sức mạnh nội lực làm nền tảng.',answer:true},
+      {key:'c',text:'c) Để hội nhập quốc tế, cần đảm bảo độc lập tự chủ, không liên minh, không hợp tác.',answer:false},
+      {key:'d',text:'d) Thế giới sau Chiến tranh lạnh đã tạo ra cơ hội và thách thức cho hội nhập quốc tế.',answer:true},
+    ]
+  },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let part1Questions=[],part2Questions=[],answers={};
+let timerInterval=null,timeLeft=45*60,startTime=null,examDone=false;
+
+// ============================================================
+// UTILS
+// ============================================================
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffleOptions(options){const keys=Object.keys(options);const vals=shuffle(keys.map(k=>options[k]));const n={};keys.forEach((k,i)=>{n[k]=vals[i];});return n;}
+
+// ============================================================
+// INIT
+// ============================================================
+function initExam(){
+  answers={};timeLeft=45*60;examDone=false;startTime=Date.now();
+  part1Questions=shuffle(PART1_ORIGINAL).map(q=>{
+    const newOpts=shuffleOptions(q.options);
+    const correctVal=q.options[q.answer];
+    const newAnswer=Object.keys(newOpts).find(k=>newOpts[k]===correctVal);
+    return{...q,options:newOpts,answer:newAnswer};
+  });
+  part2Questions=shuffle(PART2_ORIGINAL);
+  renderPart1();renderPart2();startTimer();updateProgress();
+}
+
+// ============================================================
+// RENDER PART 1
+// ============================================================
+function renderPart1(){
+  const c=document.getElementById('part1-container');c.innerHTML='';
+  part1Questions.forEach((q,idx)=>{
+    const b=document.createElement('div');b.className='question-block';b.id='qblock_'+q.id;
+    const opts=Object.entries(q.options).map(([k,v])=>`
+      <label class="option-label" id="opt_${q.id}_${k}" onclick="selectOption('${q.id}','${k}',this)">
+        <input type="radio" name="${q.id}" value="${k}">
+        <span class="opt-key">${k}.</span><span>${v}</span>
+      </label>`).join('');
+    // Special rendering for poem question (p1_3)
+    let bodyHtml='';
+    if(q.poem){
+      bodyHtml=`<div class="q-header"><div class="q-num">${idx+1}</div><div class="q-text">Những lời hịch trên đã xuất hiện trong cuộc kháng chiến nào sau đây?</div></div>
+      <div class="q-poem">${q.poem}<span class="source">${q.poemSource}</span></div>
+      <div class="options-grid">${opts}</div>`;
+    } else {
+      bodyHtml=`<div class="q-header"><div class="q-num">${idx+1}</div><div class="q-text">${q.text}</div></div><div class="options-grid">${opts}</div>`;
+    }
+    b.innerHTML=bodyHtml;
+    c.appendChild(b);
+  });
+}
+
+// ============================================================
+// RENDER PART 2
+// ============================================================
+function renderPart2(){
+  const c=document.getElementById('part2-container');c.innerHTML='';
+  part2Questions.forEach((q,idx)=>{
+    const b=document.createElement('div');b.className='question-block';b.id='qblock_'+q.id;
+    const content=q.type==='table'?q.tableHtml:`<div class="q-blockquote">${q.quote}<span class="source">${q.source}</span></div>`;
+    const subs=q.subQuestions.map(sq=>`
+      <div class="sub-q-block">
+        <div class="sub-q">${sq.text}</div>
+        <div class="tf-grid">
+          <label class="tf-label" id="tf_${q.id}_${sq.key}_true" onclick="selectTF('${q.id}','${sq.key}',true,this)"><input type="radio" name="${q.id}_${sq.key}" value="true"> ✅ Đúng</label>
+          <label class="tf-label" id="tf_${q.id}_${sq.key}_false" onclick="selectTF('${q.id}','${sq.key}',false,this)"><input type="radio" name="${q.id}_${sq.key}" value="false"> ❌ Sai</label>
+        </div>
+      </div>`).join('');
+    b.innerHTML=`<div class="q-header"><div class="q-num">${idx+1}</div><div class="q-text">Cho thông tin sau đây:</div></div>${content}${subs}`;
+    c.appendChild(b);
+  });
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function selectOption(qId,key,el){
+  if(examDone)return;
+  document.querySelectorAll(`[id^="opt_${qId}_"]`).forEach(l=>l.classList.remove('selected'));
+  el.classList.add('selected');answers[qId]=key;
+  const bl=document.getElementById('qblock_'+qId);if(bl)bl.classList.add('answered');
+  updateProgress();
+}
+function selectTF(qId,subKey,val,el){
+  if(examDone)return;
+  ['true','false'].forEach(v=>{const e=document.getElementById(`tf_${qId}_${subKey}_${v}`);if(e)e.classList.remove('selected-true','selected-false');});
+  el.classList.add(val?'selected-true':'selected-false');
+  answers[`${qId}_${subKey}`]=val;updateProgress();
+}
+
+// ============================================================
+// PROGRESS
+// ============================================================
+function updateProgress(){
+  const p1=part1Questions.filter(q=>answers[q.id]!==undefined).length;
+  let p2=0;part2Questions.forEach(q=>q.subQuestions.forEach(sq=>{if(answers[`${q.id}_${sq.key}`]!==undefined)p2++;}));
+  const total=40,done=p1+p2,pct=Math.round(done/total*100);
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-label').textContent=`Đã trả lời: ${done} / ${total} câu/ý (${pct}%)`;
+  document.getElementById('action-info').textContent=`Phần I: ${p1}/24 | Phần II: ${p2}/16 ý`;
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=0){clearInterval(timerInterval);submitExam();}},1000);
+}
+function updateTimerDisplay(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60;
+  const el=document.getElementById('timer-display');
+  el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  el.className='';
+  if(timeLeft<=60)el.classList.add('danger');
+  else if(timeLeft<=300)el.classList.add('warning');
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openSubmitModal(){
+  const p1=part1Questions.filter(q=>answers[q.id]!==undefined).length;
+  let p2=0;part2Questions.forEach(q=>q.subQuestions.forEach(sq=>{if(answers[`${q.id}_${sq.key}`]!==undefined)p2++;}));
+  const u=(24-p1)+(16-p2);
+  document.getElementById('modal-unanswered-text').textContent=u>0?`Còn ${u} câu/ý chưa trả lời. Bạn có chắc muốn nộp bài?`:'Bạn đã trả lời tất cả các câu. Xác nhận nộp bài?';
+  document.getElementById('submit-modal').classList.add('show');
+}
+function closeModal(){document.getElementById('submit-modal').classList.remove('show');}
+
+// ============================================================
+// GRADING
+// ============================================================
+function submitExam(){
+  clearInterval(timerInterval);closeModal();examDone=true;
+  const elapsed=Math.round((Date.now()-startTime)/1000);
+  const elapsedStr=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0');
+  let p1Correct=0;
+  part1Questions.forEach(q=>{if(answers[q.id]===q.answer)p1Correct++;});
+  const p1Score=p1Correct*0.25;
+  const p2Map=[0,0.1,0.25,0.5,1.0];let p2Score=0;
+  part2Questions.forEach(q=>{let cc=0;q.subQuestions.forEach(sq=>{const ua=answers[`${q.id}_${sq.key}`];if(ua!==undefined&&ua===sq.answer)cc++;});p2Score+=p2Map[cc];});
+  const total=p1Score+p2Score;
+  document.getElementById('result-total').textContent=total.toFixed(2);
+  document.getElementById('res-p1').textContent=p1Score.toFixed(2)+' đ';
+  document.getElementById('res-p2').textContent=p2Score.toFixed(2)+' đ';
+  document.getElementById('res-p1-correct').textContent=p1Correct+'/24';
+  document.getElementById('res-time').textContent=elapsedStr;
+  renderReview(p2Map);
+  document.getElementById('exam-screen').style.display='none';
+  document.getElementById('result-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+function renderReview(p2Map){
+  const c=document.getElementById('review-container');
+  c.innerHTML='<div class="review-title">📝 Chữa đáp án chi tiết</div>';
+  c.innerHTML+='<div style="font-weight:700;color:#1a2744;margin-bottom:0.8rem;font-size:0.92rem;">📚 PHẦN I — Trắc nghiệm</div>';
+  part1Questions.forEach((q,idx)=>{
+    const ua=answers[q.id],correct=ua===q.answer;
+    const item=document.createElement('div');
+    item.className='review-item '+(ua===undefined?'':correct?'correct':'wrong');
+    const status=ua===undefined?'<span class="review-status" style="background:#f3f4f6;color:#6b7280">⬜ Chưa trả lời</span>':correct?'<span class="review-status status-correct">✅ Đúng</span>':'<span class="review-status status-wrong">❌ Sai</span>';
+    const displayText=q.poem?`Câu ${idx+1}: Những lời hịch trên đã xuất hiện trong cuộc kháng chiến nào sau đây?`:`Câu ${idx+1}: ${q.text}`;
+    item.innerHTML=`${status}<div class="review-q-text">${displayText}</div>${q.poem?`<div class="review-blockquote">${q.poem}<span style="font-style:normal;font-size:0.75rem;color:#9ca3af;display:block;margin-top:0.3rem;">${q.poemSource}</span></div>`:''} ${!correct?`<div class="review-answer answer-your">▶ Bạn chọn: ${ua?ua+'. '+q.options[ua]:'Chưa trả lời'}</div>`:''}<div class="review-answer answer-correct">✔ Đáp án đúng: ${q.answer}. ${q.options[q.answer]}</div>`;
+    c.appendChild(item);
+  });
+  const p2h=document.createElement('div');
+  p2h.innerHTML='<div style="font-weight:700;color:#1a2744;margin:1.5rem 0 0.8rem;font-size:0.92rem;">📖 PHẦN II — Đúng / Sai</div>';
+  c.appendChild(p2h);
+  part2Questions.forEach((q,idx)=>{
+    let cc=0;q.subQuestions.forEach(sq=>{const ua=answers[`${q.id}_${sq.key}`];if(ua!==undefined&&ua===sq.answer)cc++;});
+    const qScore=p2Map[cc];
+    const sCls=cc===4?'status-correct':cc>=2?'status-partial':'status-wrong';
+    const sIcon=cc===4?'✅':cc>=2?'⚠️':'❌';
+    const item=document.createElement('div');
+    item.className='review-item '+(cc===4?'correct':'wrong');
+    const content=q.type==='table'?q.tableHtml:`<div class="review-blockquote">${q.quote}<span style="font-style:normal;font-size:0.75rem;color:#9ca3af;display:block;margin-top:0.4rem;">${q.source}</span></div>`;
+    const rows=q.subQuestions.map(sq=>{const ua=answers[`${q.id}_${sq.key}`];const ok=ua!==undefined&&ua===sq.answer;return`<div style="padding:0.4rem 0;border-bottom:1px solid #f0f2f5;font-size:0.84rem;"><span style="color:#374151;font-weight:500;">${sq.text}</span><br><span style="color:${ua===undefined?'#9ca3af':ok?'#16a34a':'#dc2626'}">▶ Bạn chọn: <b>${ua===undefined?'Chưa chọn':ua?'Đúng':'Sai'}</b></span> &nbsp;|&nbsp; <span style="color:#16a34a">✔ Đáp án: <b>${sq.answer?'Đúng':'Sai'}</b></span> ${ok?' <span style="color:#16a34a">✅</span>':' <span style="color:#dc2626">❌</span>'}</div>`;}).join('');
+    item.innerHTML=`<span class="review-status ${sCls}">${sIcon} ${cc}/4 ý đúng — ${qScore.toFixed(2)} điểm</span><div class="review-q-text" style="margin-bottom:0.6rem;">Câu ${idx+1} — Phần II</div>${content}<div style="margin-top:0.5rem;">${rows}</div>`;
+    c.appendChild(item);
+  });
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetExam(){
+  clearInterval(timerInterval);
+  document.getElementById('result-screen').style.display='none';
+  document.getElementById('exam-screen').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+  initExam();
+}
+
+initExam();
+</script>
+</body>
+</html>
